@@ -1,0 +1,41 @@
+# ============================================
+# OPENREG-GRAPH DOCKER COMPOSE CONFIGURATION
+# ============================================
+# SETUP REQUIRED: Create a .env file with:
+#   NEO4J_USER=neo4j
+#   NEO4J_PASSWORD=your_secure_password
+# Note: .env is gitignored for security.
+# ============================================
+
+services:
+  # Neo4j graph database
+  neo4j:
+    image: neo4j:5.15-community
+    container_name: openreg_neo4j
+    ports:
+      - "7474:7474"  # Browser UI (HTTP)
+      - "7687:7687"  # Bolt protocol
+    volumes:
+      - neo4j_data:/data
+    environment:
+      - NEO4J_AUTH=${NEO4J_USER}/${NEO4J_PASSWORD}  # Credentials from .env
+      - NEO4J_PLUGINS=["apoc"]
+    healthcheck:
+      test: ["CMD-SHELL", "wget --no-verbose --tries=1 --spider localhost:7474 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # Python application container
+  app:
+    image: python:3.11-slim
+    container_name: openreg_app
+    working_dir: /app
+    volumes:
+      - .:/app
+    command: tail -f /dev/null  # Keep container running for interactive access
+    depends_on:
+      neo4j:
+        condition: service_healthy
+volumes:
+  neo4j_data:
