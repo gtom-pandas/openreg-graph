@@ -1,11 +1,12 @@
+import sys
+import os
+sys.path.insert(0, os.path.dirname(__file__))
+
 import ollama
 import json
 import re  # Text sanitization
 from neo4j import GraphDatabase
-
-# --- CONFIGURATION ---
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "password123") 
+from config import NEO4J_URI as URI, NEO4J_AUTH as AUTH, OLLAMA_MODEL
 
 # --- LLM EXTRACTION ENGINE ---
 def extract_data_with_llm(text_chunk):
@@ -27,7 +28,7 @@ def extract_data_with_llm(text_chunk):
     }
     """
 
-    response = ollama.chat(model='mistral', messages=[
+    response = ollama.chat(model=OLLAMA_MODEL, messages=[
         {'role': 'system', 'content': system_prompt},
         {'role': 'user', 'content': f"Analyse ce texte : {text_chunk}"}
     ])

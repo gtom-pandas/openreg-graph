@@ -1,13 +1,15 @@
+import sys
+import os
+sys.path.insert(0, os.path.dirname(__file__))
+
 import fitz  # PyMuPDF
 import ollama
 import json
-import os
 from neo4j import GraphDatabase
+from config import NEO4J_URI as URI, NEO4J_AUTH as AUTH, OLLAMA_MODEL
 
 # --- CONFIGURATION ---
 PDF_PATH = "data/reglement_test.pdf"
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "password123")
 
 # --- 1. PDF PARSING ---
 def read_pdf(file_path):
@@ -55,7 +57,7 @@ def analyze_chunk_with_llm(text):
     """
     
     try:
-        response = ollama.chat(model='mistral', messages=[
+        response = ollama.chat(model=OLLAMA_MODEL, messages=[
             {'role': 'system', 'content': system_prompt},
             {'role': 'user', 'content': f"Extrais les données de ce texte : {text}"}
         ])

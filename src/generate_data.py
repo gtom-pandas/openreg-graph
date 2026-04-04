@@ -1,3 +1,6 @@
+# DEPRECATED: This file generated fake/dummy data for early POC testing.
+# Use src/seed_db.py instead, which seeds real EU 2023/915 regulatory data.
+# Kept for reference only.
 import fitz  # PyMuPDF
 import os
 

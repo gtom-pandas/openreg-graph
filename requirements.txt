@@ -1,5 +1,8 @@
-neo4j==5.15.0       
-ollama==0.1.6    
-pandas              
+neo4j==5.15.0
+ollama==0.1.6
+pandas
 pymupdf
 streamlit
+python-dotenv
+plotly
+streamlit-agraph
