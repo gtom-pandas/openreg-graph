@@ -1,11 +1,14 @@
+import sys
+import os
+sys.path.insert(0, os.path.dirname(__file__))
+
 import streamlit as st
 import ollama
 from neo4j import GraphDatabase
+from config import NEO4J_URI as URI, NEO4J_AUTH as AUTH, OLLAMA_MODEL
 
 # --- CONFIGURATION ---
 st.set_page_config(page_title="OpenReg Graph", page_icon="🥗")
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "password123")
 
 # --- BACKEND FUNCTIONS ---
 def get_driver():
@@ -26,7 +29,7 @@ def extract_search_term(question):
     Exemple 2 : "Parle-moi du plomb" -> Réponse : plomb
     """
     
-    response = ollama.chat(model='mistral', messages=[
+    response = ollama.chat(model=OLLAMA_MODEL, messages=[
         {'role': 'system', 'content': system_prompt},
         {'role': 'user', 'content': question}
     ])
@@ -61,7 +64,7 @@ def generate_answer(question, context):
     
     CONTEXTE : {str(context)}
     """
-    response = ollama.chat(model='mistral', messages=[
+    response = ollama.chat(model=OLLAMA_MODEL, messages=[
         {'role': 'system', 'content': system_prompt},
         {'role': 'user', 'content': question}
     ])

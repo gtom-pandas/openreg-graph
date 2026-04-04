@@ -1,9 +1,10 @@
+import sys
+import os
+sys.path.insert(0, os.path.dirname(__file__))
+
 import ollama
 from neo4j import GraphDatabase
-
-# --- CONFIGURATION ---
-URI = "bolt://localhost:7687"
-AUTH = ("neo4j", "password123")
+from config import NEO4J_URI as URI, NEO4J_AUTH as AUTH, OLLAMA_MODEL
 
 # --- 1. NATURAL LANGUAGE UNDERSTANDING ---
 def extract_search_term(question):
@@ -22,7 +23,7 @@ def extract_search_term(question):
     Réponse Assistant: pommes
     """
 
-    response = ollama.chat(model='mistral', messages=[
+    response = ollama.chat(model=OLLAMA_MODEL, messages=[
         {'role': 'system', 'content': system_prompt},
         {'role': 'user', 'content': question}
     ])
@@ -79,7 +80,7 @@ def generate_answer(question, context_data):
     {context_text}
     """
     
-    response = ollama.chat(model='mistral', messages=[
+    response = ollama.chat(model=OLLAMA_MODEL, messages=[
         {'role': 'system', 'content': system_prompt},
         {'role': 'user', 'content': question}
     ])
